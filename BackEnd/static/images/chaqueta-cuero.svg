@@ -1,0 +1,78 @@
+<svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="leatherGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B4513;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#654321;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3E2723;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="metalGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#E0E0E0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#808080;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="300" height="300" fill="#F8F9FA"/>
+  
+  <!-- Main jacket body -->
+  <path d="M80 100 L220 100 Q230 105 235 115 L240 200 Q240 220 230 230 L70 230 Q60 220 60 200 L65 115 Q70 105 80 100 Z" 
+        fill="url(#leatherGradient)" stroke="#3E2723" stroke-width="2"/>
+  
+  <!-- Collar -->
+  <path d="M120 100 Q150 85 180 100 Q175 95 150 90 Q125 95 120 100 Z" 
+        fill="url(#leatherGradient)" stroke="#3E2723" stroke-width="2"/>
+  
+  <!-- Left lapel -->
+  <path d="M80 100 Q90 110 100 130 L110 150 Q105 155 95 150 L85 130 Q80 110 80 100 Z" 
+        fill="url(#leatherGradient)" stroke="#3E2723" stroke-width="2"/>
+  
+  <!-- Right lapel -->
+  <path d="M220 100 Q210 110 200 130 L190 150 Q195 155 205 150 L215 130 Q220 110 220 100 Z" 
+        fill="url(#leatherGradient)" stroke="#3E2723" stroke-width="2"/>
+  
+  <!-- Left sleeve -->
+  <ellipse cx="50" cy="150" rx="25" ry="60" fill="url(#leatherGradient)" stroke="#3E2723" stroke-width="2"/>
+  
+  <!-- Right sleeve -->
+  <ellipse cx="250" cy="150" rx="25" ry="60" fill="url(#leatherGradient)" stroke="#3E2723" stroke-width="2"/>
+  
+  <!-- Zipper -->
+  <rect x="148" y="110" width="4" height="100" fill="url(#metalGradient)" stroke="#606060" stroke-width="1"/>
+  <rect x="149" y="111" width="2" height="98" fill="#404040"/>
+  
+  <!-- Zipper pull -->
+  <rect x="146" y="115" width="8" height="6" rx="3" fill="url(#metalGradient)" stroke="#606060" stroke-width="1"/>
+  
+  <!-- Chest pockets -->
+  <rect x="90" y="130" width="30" height="20" rx="3" fill="#654321" stroke="#3E2723" stroke-width="1"/>
+  <rect x="180" y="130" width="30" height="20" rx="3" fill="#654321" stroke="#3E2723" stroke-width="1"/>
+  
+  <!-- Side pockets -->
+  <path d="M75 170 Q80 175 85 180 L85 195 Q80 200 75 195 Z" 
+        fill="#654321" stroke="#3E2723" stroke-width="1"/>
+  <path d="M225 170 Q220 175 215 180 L215 195 Q220 200 225 195 Z" 
+        fill="#654321" stroke="#3E2723" stroke-width="1"/>
+  
+  <!-- Stitching details -->
+  <line x1="85" y1="105" x2="85" y2="225" stroke="#8B4513" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="215" y1="105" x2="215" y2="225" stroke="#8B4513" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="95" y1="140" x2="125" y2="140" stroke="#8B4513" stroke-width="1" stroke-dasharray="2,1"/>
+  <line x1="175" y1="140" x2="205" y2="140" stroke="#8B4513" stroke-width="1" stroke-dasharray="2,1"/>
+  
+  <!-- Metal studs -->
+  <circle cx="100" cy="135" r="2" fill="url(#metalGradient)" stroke="#606060" stroke-width="1"/>
+  <circle cx="200" cy="135" r="2" fill="url(#metalGradient)" stroke="#606060" stroke-width="1"/>
+  <circle cx="80" cy="175" r="2" fill="url(#metalGradient)" stroke="#606060" stroke-width="1"/>
+  <circle cx="220" cy="175" r="2" fill="url(#metalGradient)" stroke="#606060" stroke-width="1"/>
+  
+  <!-- Shoulder seams -->
+  <line x1="80" y1="100" x2="50" y2="120" stroke="#3E2723" stroke-width="2"/>
+  <line x1="220" y1="100" x2="250" y2="120" stroke="#3E2723" stroke-width="2"/>
+  
+  <!-- Cuff details -->
+  <rect x="40" y="200" width="20" height="8" rx="4" fill="#654321" stroke="#3E2723" stroke-width="1"/>
+  <rect x="240" y="200" width="20" height="8" rx="4" fill="#654321" stroke="#3E2723" stroke-width="1"/>
+  
+  <!-- Brand text -->
+  <text x="150" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#666666">CHAQUETA CUERO</text>
+</svg>

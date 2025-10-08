@@ -1,0 +1,13 @@
+<svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bagGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8E24AA;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7B1FA2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="#f8f9fa"/>
+  <ellipse cx="200" cy="220" rx="80" ry="60" fill="url(#bagGradient)" stroke="#4A148C" stroke-width="2"/>
+  <path d="M140 180 Q200 160 260 180" fill="none" stroke="#4A148C" stroke-width="3"/>
+  <circle cx="170" cy="200" r="3" fill="#4A148C"/>
+  <text x="200" y="380" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#333">Bolso de Mano</text>
+</svg>

@@ -1,0 +1,5 @@
+# Ignore binary installers and executables
+*.exe
+
+# Ignore local databases
+*.db

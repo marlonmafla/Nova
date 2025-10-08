@@ -1,0 +1,247 @@
+/* Remote font imports removed to avoid blocked network requests */
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+:root {
+  /* Colores principales - Esquema claro y moderno */
+  --color-50: #f8fafc;
+  --color-70: #64748b;
+  --color-100: #1e293b;
+  --color-200: #334155;
+  --color-300: #475569;
+  --color-400: #3b82f6;
+  --color-500: #2563eb;
+  --color-600: #1d4ed8;
+  --color-700: #1e40af;
+  --color-800: #1e3a8a;
+  --color-900: #1e3a8a;
+  --color-950: #1e3a8a;
+
+  /* Colores de fondo - Tonos claros */
+  --negro-100: #f1f5f9;
+  --negro-200: #f8fafc;
+  --negro-300: #e2e8f0;
+  --negro-450: #ffffff;
+  --negro-400: #ffffff;
+  --negro-500: #ffffff;
+  --color-300-alpha: rgba(59, 130, 246, 0.1);
+
+  /* Colores de acento - Azul moderno */
+  --accent-50: #eff6ff;
+  --accent-100: #dbeafe;
+  --accent-200: #bfdbfe;
+  --accent-300: #93c5fd;
+  --accent-400: #60a5fa;
+  --accent-500: #3b82f6;
+  --accent-600: #2563eb;
+  --accent-700: #1d4ed8;
+  --accent-800: #1e40af;
+  --accent-900: #1e3a8a;
+
+  /* Colores estados */
+  --estado-realizada-bg: #d1e7dd;
+  --estado-realizada-txt: #0f5132;
+
+  --estado-anulada-bg: #f8d7da;
+  --estado-anulada-txt: #842029;
+
+  --estado-pendiente-bg: #fff3cd;
+  --estado-pendiente-txt: #856404;
+
+  --estado-en_preparacion-bg: #dbeafe;
+  --estado-en_preparacion-txt: #1e3a8a;
+
+  --estado-por_recoger-bg: #e0e7ff;
+  --estado-por_recoger-txt: #3730a3;
+
+  --estado-pagado-bg: #d1e7dd;
+  --estado-pagado-txt: #0f5132;
+
+  --estado-por_pagar-bg: #fde2e4;
+  --estado-por_pagar-txt: #b02a37;
+
+  --estado-aprobado-bg: #d1e7dd;
+  --estado-aprobado-txt: #0f5132;
+
+  --estado-rechazado-bg: #f8d7da;
+  --estado-rechazado-txt: #842029;
+
+  --estado-a_credito-bg: #e2e3e5;
+  --estado-a_credito-txt: #41464b;
+
+  --tipoventa-directa-bg: #cff4fc;
+  --tipoventa-directa-txt: #055160;
+
+  --tipoventa-pedido-bg: #e2e3e5;
+  --tipoventa-pedido-txt: #41464b;
+
+  --tipoventa-a_credito-bg: #fff3cd;
+  --tipoventa-a_credito-txt: #856404;
+
+  --tipopago-efectivo-bg: #d4edda;
+  --tipopago-efectivo-txt: #155724;
+
+  --tipopago-transferencia-bg: #cfe2ff;
+  --tipopago-transferencia-txt: #084298;
+
+  --tipopago-nota_credito-bg: #e2e3e5;
+  --tipopago-nota_credito-txt: #41464b;
+
+  /* Colores alertas */
+  --rojo-error: #e63946;
+  --verde-exito: #2a9d8f;
+  --amarillo-advertencia: #f4a261;
+  --azul-info: #457b9d;
+
+  /* Colores degradados modernos */
+  --gradient-title: linear-gradient(
+    135deg,
+    var(--accent-500),
+    var(--accent-600),
+    var(--accent-700)
+  );
+  --gradient-letter: linear-gradient(
+    135deg,
+    var(--accent-400),
+    var(--accent-500),
+    var(--accent-600)
+  );
+  --gradient-button-gold: linear-gradient(
+    135deg,
+    var(--accent-400),
+    var(--accent-500),
+    var(--accent-600)
+  );
+
+  /* Tamaños de letra */
+  --size-h1-Letter: 2.5rem;
+  --size-h2-Letter: 2.2rem;
+  --size-h3-Letter: 2rem;
+  --size-h4-Letter: 1.8rem;
+  --size-title-Letter: 1.6rem;
+
+  /* Sombras modernas */
+  --shadow-gold-mini: 0 1px 3px 0 rgba(59, 130, 246, 0.1), 0 1px 2px 0 rgba(59, 130, 246, 0.06);
+  --shadow-gold-soft: 0 4px 6px -1px rgba(59, 130, 246, 0.1), 0 2px 4px -1px rgba(59, 130, 246, 0.06);
+  --shadow-gold-glow: 0 10px 15px -3px rgba(59, 130, 246, 0.1), 0 4px 6px -2px rgba(59, 130, 246, 0.05);
+  --shadow-gold-hard: 0 20px 25px -5px rgba(59, 130, 246, 0.1), 0 10px 10px -5px rgba(59, 130, 246, 0.04);
+  --shadow-gold-neon: 0 0 12px rgba(59, 130, 246, 0.5), 0 0 24px rgba(59, 130, 246, 0.3);
+  --shadow-gold-table: 0 1px 3px 0 rgba(59, 130, 246, 0.1), 0 1px 2px 0 rgba(59, 130, 246, 0.06);
+}
+
+body {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--negro-200);
+  color: var(--color-100);
+}
+
+h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: var(--size-title-Letter);
+  font-weight: 900;
+  background: var(--gradient-title);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+h2 {
+  /* Use system font stack to ensure rendering when remote fonts fail */
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Helvetica Neue", sans-serif;
+  font-size: var(--size-h2-Letter);
+  font-weight: 800;
+  background: var(--gradient-letter);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+h4 {
+  font-family: 'Raleway';
+  font-size: var(--size-h4-Letter);
+  font-weight: 800;
+  background: var(--gradient-letter);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Textos con estilo gradiente */
+.text-gradient {
+  background: var(--gradient-letter);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Fondos con estilo gradiente */
+.background-gradient {
+  background: var(--gradient-button-gold);
+}
+
+/* Borde gradiente */
+.border-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--accent-500),
+    var(--accent-300),
+    var(--accent-100)
+  );
+  border-radius: 6px;
+}
+
+.border-gradient-2 {
+  background: linear-gradient(
+    135deg,
+    var(--accent-500),
+    var(--accent-400),
+    var(--accent-200)
+  );
+}
+
+/* Estilos para el scroll-bar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-300);
+  border-radius: 6px;
+  border: 2px solid var(--color-50);
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.4);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--negro-100);
+  border-radius: 6px;
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-500);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.7);
+}
+
+/*Esconder el scroll*/
+.hide-scroll {
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.hide-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Ocultar las flechas de los inputs de tipo number */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  appearance: auto;
+  -moz-appearance: textfield;
+}

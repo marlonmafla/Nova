@@ -1,0 +1,240 @@
+CREATE TYPE Enum_Tipo_Documento AS ENUM('NIT', 'CC', 'CE', 'RC', 'PAS', 'PRC');
+CREATE TYPE Enum_Estado_Compras AS ENUM('Realizada', 'Anulada');
+CREATE TYPE Enum_Tipo_Venta AS ENUM('Directa', 'Pedido', 'A_Credito');
+CREATE TYPE Enum_Estado_Ventas AS ENUM('Realizada', 'Anulada', 'Pendiente', 'En_Preparacion', 'Por_Recoger', 'A_Credito');
+CREATE TYPE Enum_Estado_Carteras AS ENUM('Por_Pagar', 'Pagado', 'Anulado');
+CREATE TYPE Enum_Estado_Abonos AS ENUM('Pendiente', 'Aprobado', 'Rechazado', 'Anulado');
+CREATE TYPE Enum_Tipo_Pago AS ENUM('Efectivo', 'Transferencia', 'Nota_Credito');
+CREATE TYPE Enum_Estado_Devoluciones AS ENUM('Realizada', 'Anulada');
+
+
+
+CREATE TABLE Permisos (
+    Id_Permiso BIGSERIAL PRIMARY KEY,
+    Nombre VARCHAR(40) NOT NULL UNIQUE
+);
+
+
+CREATE TABLE Roles (
+    Id_Rol BIGSERIAL PRIMARY KEY,
+    Nombre VARCHAR(40) NOT NULL UNIQUE,
+    Descripcion VARCHAR(100),
+    Estado BOOLEAN NOT NULL DEFAULT TRUE,
+    CreateAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UpdateAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE Roles_Permisos (
+    Id_Rol_Permisos BIGSERIAL PRIMARY KEY,
+    Id_Rol BIGINT NOT NULL,
+    Id_Permiso BIGINT NOT NULL,
+	CONSTRAINT "FK_Roles_Permisos_Id_Rol" FOREIGN KEY(Id_Rol) REFERENCES Roles(Id_Rol),
+	CONSTRAINT "FK_Roles_Permisos_Id_Permiso" FOREIGN KEY(Id_Permiso) REFERENCES Permisos(Id_Permiso)
+);
+
+
+CREATE TABLE Usuarios (
+    Id_Usuario BIGSERIAL PRIMARY KEY,
+    Correo VARCHAR(40) NOT NULL UNIQUE,
+    Clave VARCHAR(255) NOT NULL,
+    Estado BOOLEAN NOT NULL DEFAULT TRUE,
+    Id_Rol BIGINT NOT NULL,
+	CONSTRAINT "FK_Usuarios_Id_Rol" FOREIGN KEY(Id_Rol) REFERENCES Roles(Id_Rol)
+);
+
+
+CREATE TABLE Categoria_Productos (
+	Codigo_Categoria BIGSERIAL PRIMARY KEY,
+    Nombre VARCHAR(40) NOT NULL UNIQUE,
+    Estado BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+
+CREATE TABLE Marcas (
+    Codigo_Marca BIGSERIAL PRIMARY KEY,
+    Nombre VARCHAR(40) NOT NULL UNIQUE
+);
+
+
+CREATE TABLE Tallas (
+    Codigo_Talla BIGSERIAL PRIMARY KEY,
+    Medida VARCHAR(40) NOT NULL UNIQUE
+);
+
+
+CREATE TABLE Colores (
+    Codigo_Color BIGSERIAL PRIMARY KEY,
+    Nombre VARCHAR(40) NOT NULL UNIQUE
+);
+
+
+CREATE TABLE Productos (
+    Codigo_Producto BIGSERIAL PRIMARY KEY,
+    Nombre VARCHAR(40) NOT NULL,
+    Precio_Unitario NUMERIC(10, 2) NOT NULL,
+    Stock INT NOT NULL,
+    Margen_Detail INT NOT NULL DEFAULT 20,
+    Margen_Mayorista INT NOT NULL DEFAULT 14,
+    Estado BOOLEAN NOT NULL DEFAULT TRUE,
+    Codigo_Categoria BIGINT NOT NULL,
+    Codigo_Marca BIGINT NOT NULL,
+	CONSTRAINT "FK_Productos_Codigo_Categoria" FOREIGN KEY(Codigo_Categoria) REFERENCES Categoria_Productos(Codigo_Categoria),
+	CONSTRAINT "FK_Productos_Codigo_Marca" FOREIGN KEY(Codigo_Marca) REFERENCES Marcas(Codigo_Marca)
+);
+
+
+CREATE TABLE Avatar_Productos (
+    Codigo_Avatar BIGSERIAL PRIMARY KEY,
+    URL VARCHAR(255) NOT NULL,
+    Codigo_Producto BIGINT NOT NULL,
+	CONSTRAINT "FK_Avatar_Productos_Codigo_Producto" FOREIGN KEY(Codigo_Producto) REFERENCES Productos(Codigo_Producto)
+);
+
+
+CREATE TABLE Productos_Tallas_Colores (
+    Codigo_PTC BIGSERIAL PRIMARY KEY,
+    Codigo_Producto BIGINT NOT NULL,
+    Codigo_Talla BIGINT NOT NULL,
+    Codigo_Color BIGINT NOT NULL,
+    Stock INT NOT NULL,
+	CONSTRAINT "FK_Productos_Tallas_Colores_Codigo_Producto" FOREIGN KEY(Codigo_Producto) REFERENCES Productos(Codigo_Producto),
+	CONSTRAINT "FK_Productos_Tallas_Colores_Codigo_Talla" FOREIGN KEY(Codigo_Talla) REFERENCES Tallas(Codigo_Talla),
+	CONSTRAINT "FK_Productos_Tallas_Colores_Codigo_Color" FOREIGN KEY(Codigo_Color) REFERENCES Colores(Codigo_Color)
+);
+
+
+CREATE TABLE Proveedores (
+    Id_Proveedor BIGSERIAL PRIMARY KEY,
+    Razon_Social VARCHAR(40) NOT NULL UNIQUE,
+    Tipo_Documento Enum_Tipo_Documento NOT NULL,
+    Documento VARCHAR(20) NOT NULL UNIQUE,
+    Contacto VARCHAR(40),
+    Correo VARCHAR(40) NOT NULL UNIQUE,
+    Telefono VARCHAR(20) NOT NULL,
+    Pais VARCHAR(100) NOT NULL,
+    Departamento VARCHAR(100) NOT NULL,
+    Ciudad VARCHAR(100) NOT NULL,
+    Direccion VARCHAR(100) NOT NULL,
+    Estado BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+
+CREATE TABLE Compras (
+    Codigo_Compra BIGSERIAL PRIMARY KEY,
+    Fecha_Compra TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    Fecha_Registro TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    Id_Proveedor BIGINT NOT NULL,
+    Total NUMERIC(10, 2),
+    Estado Enum_Estado_Compras NOT NULL DEFAULT 'Realizada',
+	CONSTRAINT "FK_Compras_Id_Proveedor" FOREIGN KEY(Id_Proveedor) REFERENCES Proveedores(Id_Proveedor)
+);
+
+
+CREATE TABLE Compras_Productos (
+    Codigo_Compras_Productos BIGSERIAL PRIMARY KEY,
+    Codigo_Compra BIGINT NOT NULL,
+    Codigo_PTC BIGINT NOT NULL,
+    Precio_Unitario NUMERIC(10, 2),
+    Cantidad INT,
+    Subtotal NUMERIC(10, 2),
+	CONSTRAINT "FK_Compra_Productos_Codigo_Compra" FOREIGN KEY(Codigo_Compra) REFERENCES Compras(Codigo_Compra),
+	CONSTRAINT "FK_Compra_Productos_Codigo_PTC" FOREIGN KEY(Codigo_PTC) REFERENCES Productos_Tallas_Colores(Codigo_PTC)
+);
+
+
+CREATE TABLE Clientes (
+    Id_Cliente BIGSERIAL PRIMARY KEY,
+    Tipo_Documento Enum_Tipo_Documento NOT NULL,
+    Documento VARCHAR(20) NOT NULL UNIQUE,
+    Nombre VARCHAR(40) NOT NULL,
+    Apellido VARCHAR(40) NOT NULL,
+    Telefono VARCHAR(20) NOT NULL,
+    Correo VARCHAR(40) NOT NULL UNIQUE,
+    Avatar VARCHAR(255),
+    Saldo NUMERIC(10, 2) DEFAULT 0,
+    Estado BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+
+CREATE TABLE Ventas (
+    Codigo_Venta BIGSERIAL PRIMARY KEY,
+    Id_Cliente BIGINT NOT NULL,
+    Fecha_Venta TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    Tipo_Venta Enum_Tipo_Venta NOT NULL,
+    Total NUMERIC(10, 2),
+    Estado Enum_Estado_Ventas NOT NULL,
+	CONSTRAINT "FK_Ventas_Id_Cliente" FOREIGN KEY(Id_Cliente) REFERENCES Clientes(Id_Cliente)
+);
+
+
+CREATE TABLE Ventas_Productos (
+    Codigo_Ventas_Productos BIGSERIAL PRIMARY KEY,
+	Codigo_Venta BIGINT NOT NULL,
+    Codigo_PTC BIGINT NOT NULL,
+	Cantidad INT NOT NULL,
+    Subtotal NUMERIC(10, 2),
+	CONSTRAINT "FK_Venta_Productos_Codigo_Venta" FOREIGN KEY(Codigo_Venta) REFERENCES Ventas(Codigo_Venta),
+	CONSTRAINT "FK_Venta_Productos_Codigo_PTC" FOREIGN KEY(Codigo_PTC) REFERENCES Productos_Tallas_Colores(Codigo_PTC)
+);
+
+
+CREATE TABLE Metodos_Pago (
+    Codigo_Pago BIGSERIAL PRIMARY KEY,
+	Codigo_Venta BIGINT NOT NULL,
+    Tipo_Pago Enum_Tipo_Pago NOT NULL,
+    Total NUMERIC(10, 2) NOT NULL,
+	CONSTRAINT "FK_Metodos_Pago_Codigo_Venta" FOREIGN KEY(Codigo_Venta) REFERENCES Ventas(Codigo_Venta)
+);
+
+
+CREATE TABLE Transferencias (
+    Codigo_Tranferencia BIGSERIAL PRIMARY KEY,
+    URL VARCHAR(255) NOT NULL,
+    Codigo_Pago BIGINT NOT NULL,
+	CONSTRAINT "FK_Transferencias_Codigo_Pago" FOREIGN KEY(Codigo_Pago) REFERENCES Metodos_Pago(Codigo_Pago)
+);
+
+
+CREATE TABLE Carteras (
+    Codigo_Cartera BIGSERIAL PRIMARY KEY,
+    Codigo_Venta BIGINT NOT NULL,
+    Fecha_Emision TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    Saldo_Pagar NUMERIC(10, 2) NOT NULL,
+    Estado Enum_Estado_Carteras NOT NULL DEFAULT 'Por pagar',
+	CONSTRAINT "FK_Carteras_Codigo_Venta" FOREIGN KEY(Codigo_Venta) REFERENCES Ventas(Codigo_Venta)
+);
+
+
+CREATE TABLE Abonos (
+    Codigo_Abono BIGSERIAL PRIMARY KEY,
+    Codigo_Cartera BIGINT NOT NULL,
+    Fecha_Abono TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    Monto NUMERIC(10, 2) NOT NULL,
+    Comprobante_Pago VARCHAR(255),
+    Estado Enum_Estado_Abonos NOT NULL,
+	CONSTRAINT "FK_Abonos_Codigo_Cartera" FOREIGN KEY(Codigo_Cartera) REFERENCES Carteras(Codigo_Cartera)
+);
+
+
+CREATE TABLE Devoluciones (
+    Codigo_Devolucion BIGSERIAL PRIMARY KEY,
+    Codigo_Venta BIGINT NOT NULL,
+    Fecha_Devolucion TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    Estado Enum_Estado_Devoluciones NOT NULL DEFAULT 'Realizada',
+    Total NUMERIC(10, 2),
+	CONSTRAINT "FK_Devoluciones_Codigo_Venta" FOREIGN KEY(Codigo_Venta) REFERENCES Ventas(Codigo_Venta)
+);
+
+
+CREATE TABLE Devoluciones_Productos (
+    Codigo_Devoluciones_Productos BIGSERIAL PRIMARY KEY,
+    Codigo_Devolucion BIGINT NOT NULL,
+    Codigo_Ventas_Productos BIGINT NOT NULL,
+    Cantidad INT NOT NULL,
+    Subtotal NUMERIC(10, 2),
+	CONSTRAINT "FK_Devoluciones_Codigo_Devolucion" FOREIGN KEY(Codigo_Devolucion) REFERENCES Devoluciones(Codigo_Devolucion),
+	CONSTRAINT "FK_Devoluciones_Codigo_Ventas_Productos" FOREIGN KEY(Codigo_Ventas_Productos) REFERENCES Ventas_Productos(Codigo_Ventas_Productos)
+);
+
+

@@ -1,0 +1,2279 @@
+{
+  "id": "0",
+  "name": "Fashion Lab",
+  "createdAt": "2025-05-16T21:16:18.686Z",
+  "updatedAt": "2025-05-16T21:16:18.686Z",
+  "databaseType": "postgresql",
+  "tables": [
+    {
+      "id": "1",
+      "name": "Avatar_Productos",
+      "x": 627.3764872717868,
+      "y": 427.07686293024994,
+      "fields": [
+        {
+          "id": "2",
+          "name": "Codigo_Avatar",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746680726816
+        },
+        {
+          "id": "3",
+          "name": "URL",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746680750277,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "4",
+          "name": "Codigo_Producto",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746734515521
+        }
+      ],
+      "indexes": [
+        {
+          "id": "5",
+          "name": "Indice",
+          "unique": false,
+          "fieldIds": [
+            "2",
+            "3"
+          ],
+          "createdAt": 1746680787977
+        }
+      ],
+      "color": "#8a61f5",
+      "isView": false,
+      "createdAt": 1746680726816,
+      "order": 12,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "6",
+      "name": "Compras",
+      "x": 336.5149208135725,
+      "y": -44.01123228724208,
+      "fields": [
+        {
+          "id": "7",
+          "name": "Codigo_Compra",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746674125980
+        },
+        {
+          "id": "8",
+          "name": "Fecha_Compra",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679250399
+        },
+        {
+          "id": "9",
+          "name": "Fecha_Registro",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679251458,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "10",
+          "name": "Id_Proveedor",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679402506,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "11",
+          "name": "Total",
+          "type": {
+            "id": "decimal",
+            "name": "decimal"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1746680549867
+        },
+        {
+          "id": "12",
+          "name": "Estado",
+          "type": {
+            "id": "enum",
+            "name": "enum"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746680561582
+        }
+      ],
+      "indexes": [
+        {
+          "id": "13",
+          "name": "Indice",
+          "unique": false,
+          "fieldIds": [
+            "7",
+            "9",
+            "10",
+            "8"
+          ],
+          "createdAt": 1746674212657
+        }
+      ],
+      "color": "#ff6363",
+      "isView": false,
+      "createdAt": 1746674125980,
+      "order": 5,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "14",
+      "name": "Colores",
+      "x": 620.4916459133909,
+      "y": 294.50845440542076,
+      "fields": [
+        {
+          "id": "15",
+          "name": "Codigo_Color",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746680726816
+        },
+        {
+          "id": "16",
+          "name": "Nombre",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746680750277,
+          "characterMaximumLength": "40"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "17",
+          "name": "Indice",
+          "unique": false,
+          "fieldIds": [
+            "15",
+            "16"
+          ],
+          "createdAt": 1746680787977
+        }
+      ],
+      "color": "#8a61f5",
+      "isView": false,
+      "createdAt": 1746680726816,
+      "order": 11,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "18",
+      "name": "Marcas",
+      "x": 910.0673124003479,
+      "y": 617.7365452260888,
+      "fields": [
+        {
+          "id": "19",
+          "name": "Codigo_Marca",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746680726816
+        },
+        {
+          "id": "20",
+          "name": "Nombre",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746680750277,
+          "characterMaximumLength": "40"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "21",
+          "name": "Indice",
+          "unique": false,
+          "fieldIds": [
+            "19",
+            "20"
+          ],
+          "createdAt": 1746680787977
+        }
+      ],
+      "color": "#8a61f5",
+      "isView": false,
+      "createdAt": 1746680726816,
+      "order": 9,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "22",
+      "name": "Ventas_Productos",
+      "x": 1183.1998544591959,
+      "y": -110.75320532691376,
+      "fields": [
+        {
+          "id": "23",
+          "name": "Codigo_Venta_Productos",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746674125980
+        },
+        {
+          "id": "24",
+          "name": "Codigo_PTC",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746680561582
+        },
+        {
+          "id": "25",
+          "name": "Codigo_Venta",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679402506,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "26",
+          "name": "Cantidad",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679252607,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "27",
+          "name": "Subtotal",
+          "type": {
+            "id": "decimal",
+            "name": "decimal"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1746679403476,
+          "characterMaximumLength": "255"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "28",
+          "name": "Indice",
+          "unique": false,
+          "fieldIds": [
+            "23",
+            "25",
+            "26"
+          ],
+          "createdAt": 1746674212657
+        }
+      ],
+      "color": "#4dee8a",
+      "isView": false,
+      "createdAt": 1746674125980,
+      "order": 17,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "29",
+      "name": "Tallas",
+      "x": 609.1182485273804,
+      "y": 168.21374171885432,
+      "fields": [
+        {
+          "id": "30",
+          "name": "Codigo_Talla",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746680726816
+        },
+        {
+          "id": "31",
+          "name": "Medida",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746680750277,
+          "characterMaximumLength": "40"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "32",
+          "name": "Indice",
+          "unique": false,
+          "fieldIds": [
+            "30",
+            "31"
+          ],
+          "createdAt": 1746680787977
+        }
+      ],
+      "color": "#8a61f5",
+      "isView": false,
+      "createdAt": 1746680726816,
+      "order": 10,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "33",
+      "name": "Clientes",
+      "x": 1170.3305468144345,
+      "y": 110.27125302484703,
+      "fields": [
+        {
+          "id": "34",
+          "name": "Id_Cliente",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746674125980
+        },
+        {
+          "id": "35",
+          "name": "Tipo_Documento",
+          "type": {
+            "id": "enum",
+            "name": "enum"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679250399
+        },
+        {
+          "id": "36",
+          "name": "Documento",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746679251458,
+          "characterMaximumLength": "20"
+        },
+        {
+          "id": "37",
+          "name": "Nombre",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679402506,
+          "characterMaximumLength": "40"
+        },
+        {
+          "id": "38",
+          "name": "Apellido",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679403476,
+          "characterMaximumLength": "40"
+        },
+        {
+          "id": "39",
+          "name": "Telefono",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679252607,
+          "characterMaximumLength": "20"
+        },
+        {
+          "id": "40",
+          "name": "Correo",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746674177604,
+          "characterMaximumLength": "40"
+        },
+        {
+          "id": "41",
+          "name": "Avatar",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1746679253797,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "42",
+          "name": "Saldo",
+          "type": {
+            "id": "decimal",
+            "name": "decimal"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1746685601379
+        },
+        {
+          "id": "43",
+          "name": "Estado",
+          "type": {
+            "id": "boolean",
+            "name": "boolean"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746674968412
+        }
+      ],
+      "indexes": [
+        {
+          "id": "44",
+          "name": "Indice",
+          "unique": false,
+          "fieldIds": [
+            "34",
+            "36",
+            "37",
+            "38",
+            "39",
+            "40"
+          ],
+          "createdAt": 1746674212657
+        }
+      ],
+      "color": "#42e0c0",
+      "isView": false,
+      "createdAt": 1746674125980,
+      "order": 15,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "45",
+      "name": "Compra_Productos",
+      "x": 622.7685963875837,
+      "y": -83.45818438800687,
+      "fields": [
+        {
+          "id": "46",
+          "name": "Codigo_Compra_Productos",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1747343780442
+        },
+        {
+          "id": "47",
+          "name": "Codigo_Compra",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1747343806110
+        },
+        {
+          "id": "48",
+          "name": "Codigo_PTC",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1747343807059
+        },
+        {
+          "id": "49",
+          "name": "Precio_Unitario",
+          "type": {
+            "id": "decimal",
+            "name": "decimal"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1747343807947
+        },
+        {
+          "id": "50",
+          "name": "Cantidad",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1747343809004
+        },
+        {
+          "id": "51",
+          "name": "Subtotal",
+          "type": {
+            "id": "decimal",
+            "name": "decimal"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1747343810245
+        }
+      ],
+      "indexes": [],
+      "color": "#b067e9",
+      "isView": false,
+      "createdAt": 1747343780442,
+      "order": 7,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "52",
+      "name": "Productos",
+      "x": 913.7259702653864,
+      "y": 269.99828128313254,
+      "fields": [
+        {
+          "id": "53",
+          "name": "Codigo_Producto",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746682272150
+        },
+        {
+          "id": "54",
+          "name": "Nombre",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746682293753,
+          "characterMaximumLength": "40"
+        },
+        {
+          "id": "55",
+          "name": "Precio_Unitario",
+          "type": {
+            "id": "decimal",
+            "name": "decimal"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746682315550
+        },
+        {
+          "id": "56",
+          "name": "Stock",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746682352705
+        },
+        {
+          "id": "57",
+          "name": "Margen_Detail",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1747257162760
+        },
+        {
+          "id": "58",
+          "name": "Margen_Mayorista",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1747257164091
+        },
+        {
+          "id": "59",
+          "name": "Estado",
+          "type": {
+            "id": "boolean",
+            "name": "boolean"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746682476177
+        },
+        {
+          "id": "60",
+          "name": "Codigo_Marca",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746682499939
+        },
+        {
+          "id": "61",
+          "name": "Codigo_Categoria",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746682486713
+        }
+      ],
+      "indexes": [
+        {
+          "id": "62",
+          "name": "index_1",
+          "unique": false,
+          "fieldIds": [
+            "53",
+            "54"
+          ],
+          "createdAt": 1746682524888
+        }
+      ],
+      "color": "#ff6b8a",
+      "isView": false,
+      "createdAt": 1746682272150,
+      "order": 13,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "63",
+      "name": "Devoluciones_Productos",
+      "x": 1185.099221626401,
+      "y": -331.71233578093575,
+      "fields": [
+        {
+          "id": "64",
+          "name": "Codigo_Venta_Productos",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746674125980
+        },
+        {
+          "id": "65",
+          "name": "Codigo_Devolucion",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679402506,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "66",
+          "name": "Codigo_Ventas_Productos",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746680561582
+        },
+        {
+          "id": "67",
+          "name": "Cantidad",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679252607,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "68",
+          "name": "Subtotal",
+          "type": {
+            "id": "decimal",
+            "name": "decimal"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1746679403476,
+          "characterMaximumLength": "255"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "69",
+          "name": "Indice",
+          "unique": false,
+          "fieldIds": [
+            "64",
+            "65",
+            "67"
+          ],
+          "createdAt": 1746674212657
+        }
+      ],
+      "color": "#4dee8a",
+      "isView": false,
+      "createdAt": 1746674125980,
+      "order": 23,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "70",
+      "name": "Metodos_Pago",
+      "x": 1491.569486920393,
+      "y": 66.97998280337845,
+      "fields": [
+        {
+          "id": "71",
+          "name": "Codigo_Pago",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746686122056
+        },
+        {
+          "id": "72",
+          "name": "Tipo_Pago",
+          "type": {
+            "id": "enum",
+            "name": "enum"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746686175777,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "73",
+          "name": "Total",
+          "type": {
+            "id": "decimal",
+            "name": "decimal"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746688904482
+        },
+        {
+          "id": "74",
+          "name": "Codigo_Venta",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746686198204
+        }
+      ],
+      "indexes": [
+        {
+          "id": "75",
+          "name": "Indice",
+          "unique": false,
+          "fieldIds": [
+            "71",
+            "72"
+          ],
+          "createdAt": 1746687895350
+        }
+      ],
+      "color": "#42e0c0",
+      "isView": false,
+      "createdAt": 1746686122056,
+      "order": 18,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "76",
+      "name": "Proveedores",
+      "x": 342.5459809424149,
+      "y": 225.907404822602,
+      "fields": [
+        {
+          "id": "77",
+          "name": "Id_Proveedor",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746674125980
+        },
+        {
+          "id": "78",
+          "name": "Razon_Social",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746679251458,
+          "characterMaximumLength": "40"
+        },
+        {
+          "id": "79",
+          "name": "Tipo_Documento",
+          "type": {
+            "id": "enum",
+            "name": "enum"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679403476,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "80",
+          "name": "Documento",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746679252607,
+          "characterMaximumLength": "20"
+        },
+        {
+          "id": "81",
+          "name": "Contacto",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1746679402506,
+          "characterMaximumLength": "40"
+        },
+        {
+          "id": "82",
+          "name": "Correo",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746674177604,
+          "characterMaximumLength": "40"
+        },
+        {
+          "id": "83",
+          "name": "Telefono",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746674804127,
+          "characterMaximumLength": "20"
+        },
+        {
+          "id": "84",
+          "name": "Pais",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1747342062541,
+          "characterMaximumLength": "100"
+        },
+        {
+          "id": "85",
+          "name": "Departamento",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1747342063772,
+          "characterMaximumLength": "100"
+        },
+        {
+          "id": "86",
+          "name": "Ciudad",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1747342065108,
+          "characterMaximumLength": "100"
+        },
+        {
+          "id": "87",
+          "name": "Direccion",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679253797,
+          "characterMaximumLength": "100"
+        },
+        {
+          "id": "88",
+          "name": "Estado",
+          "type": {
+            "id": "boolean",
+            "name": "boolean"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746687861761
+        }
+      ],
+      "indexes": [
+        {
+          "id": "89",
+          "name": "Indice",
+          "unique": false,
+          "fieldIds": [
+            "77",
+            "78",
+            "81",
+            "80",
+            "82",
+            "83",
+            "87"
+          ],
+          "createdAt": 1746674212657
+        }
+      ],
+      "color": "#ff6363",
+      "isView": false,
+      "createdAt": 1746674125980,
+      "order": 4,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "90",
+      "name": "Transferencias",
+      "x": 1491.8420781481911,
+      "y": -101.70610471283055,
+      "fields": [
+        {
+          "id": "91",
+          "name": "Codigo_Tranferencia",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746686122056
+        },
+        {
+          "id": "92",
+          "name": "URL",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746686175777,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "93",
+          "name": "Codigo_Pago",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746686198204
+        }
+      ],
+      "indexes": [
+        {
+          "id": "94",
+          "name": "Indice",
+          "unique": false,
+          "fieldIds": [
+            "91",
+            "92"
+          ],
+          "createdAt": 1746687895350
+        }
+      ],
+      "color": "#42e0c0",
+      "isView": false,
+      "createdAt": 1746686122056,
+      "order": 19,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "95",
+      "name": "Roles_Permisos",
+      "x": 906.7886841648926,
+      "y": -330.3448867694316,
+      "fields": [
+        {
+          "id": "96",
+          "name": "Id_Rol_Permisos",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746674125980
+        },
+        {
+          "id": "97",
+          "name": "Id_Rol",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746674177604,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "98",
+          "name": "Id_Permiso",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746674804127,
+          "characterMaximumLength": "255"
+        }
+      ],
+      "indexes": [],
+      "color": "#ffe374",
+      "isView": false,
+      "createdAt": 1746674125980,
+      "order": 2,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "99",
+      "name": "Ventas",
+      "x": 1467.8085116450588,
+      "y": 265.0581483214804,
+      "fields": [
+        {
+          "id": "100",
+          "name": "Codigo_Venta",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746674125980
+        },
+        {
+          "id": "101",
+          "name": "Id_Cliente",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679402506,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "102",
+          "name": "Fecha_Venta",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679250399
+        },
+        {
+          "id": "103",
+          "name": "Tipo_Venta",
+          "type": {
+            "id": "enum",
+            "name": "enum"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746683398685
+        },
+        {
+          "id": "104",
+          "name": "Total",
+          "type": {
+            "id": "decimal",
+            "name": "decimal"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1746680549867
+        },
+        {
+          "id": "105",
+          "name": "Estado",
+          "type": {
+            "id": "enum",
+            "name": "enum"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746680561582
+        }
+      ],
+      "indexes": [
+        {
+          "id": "106",
+          "name": "Indice",
+          "unique": false,
+          "fieldIds": [
+            "100",
+            "102",
+            "103",
+            "104"
+          ],
+          "createdAt": 1746674212657
+        }
+      ],
+      "color": "#42e0c0",
+      "isView": false,
+      "createdAt": 1746674125980,
+      "order": 16,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "107",
+      "name": "Carteras",
+      "x": 1471.833924881359,
+      "y": 520.6992272934381,
+      "fields": [
+        {
+          "id": "108",
+          "name": "Codigo_Cartera",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746674125980
+        },
+        {
+          "id": "109",
+          "name": "Codigo_Venta",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679402506,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "110",
+          "name": "Fecha_Emision",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679250399
+        },
+        {
+          "id": "111",
+          "name": "Saldo_Pagar",
+          "type": {
+            "id": "decimal",
+            "name": "decimal"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679403476,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "112",
+          "name": "Estado",
+          "type": {
+            "id": "enum",
+            "name": "enum"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746680561582,
+          "characterMaximumLength": "255"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "113",
+          "name": "Indice",
+          "unique": false,
+          "fieldIds": [
+            "108",
+            "110",
+            "111"
+          ],
+          "createdAt": 1746674212657
+        }
+      ],
+      "color": "#42e0c0",
+      "isView": false,
+      "createdAt": 1746674125980,
+      "order": 20,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "114",
+      "name": "Permisos",
+      "x": 903.7395316353491,
+      "y": -148.9287358943971,
+      "fields": [
+        {
+          "id": "115",
+          "name": "Id_Permiso",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746674125980
+        },
+        {
+          "id": "116",
+          "name": "Nombre",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746674177604,
+          "characterMaximumLength": "40"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "117",
+          "name": "Indice",
+          "unique": false,
+          "fieldIds": [
+            "115",
+            "116"
+          ],
+          "createdAt": 1746674212657
+        }
+      ],
+      "color": "#ff9f74",
+      "isView": false,
+      "createdAt": 1746674125980,
+      "order": 0,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "118",
+      "name": "Devoluciones",
+      "x": 1492.6902786393694,
+      "y": -329.00503745821476,
+      "fields": [
+        {
+          "id": "119",
+          "name": "Codigo_Devolucion",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746674125980
+        },
+        {
+          "id": "120",
+          "name": "Codigo_Venta",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679402506,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "121",
+          "name": "Fecha_Devolucion",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679250399
+        },
+        {
+          "id": "122",
+          "name": "Estado",
+          "type": {
+            "id": "enum",
+            "name": "enum"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746680561582,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "123",
+          "name": "Total",
+          "type": {
+            "id": "decimal",
+            "name": "decimal"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1746680549867
+        }
+      ],
+      "indexes": [
+        {
+          "id": "124",
+          "name": "Indice",
+          "unique": false,
+          "fieldIds": [
+            "119",
+            "121",
+            "122"
+          ],
+          "createdAt": 1746674212657
+        }
+      ],
+      "color": "#42e0c0",
+      "isView": false,
+      "createdAt": 1746674125980,
+      "order": 22,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "125",
+      "name": "Productos_Tallas_Colores",
+      "x": 908.5943675768187,
+      "y": 42.87197556498283,
+      "fields": [
+        {
+          "id": "126",
+          "name": "Codigo_PTC",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746674125980
+        },
+        {
+          "id": "127",
+          "name": "Codigo_Producto",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679402506,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "128",
+          "name": "Codigo_Talla",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746680561582
+        },
+        {
+          "id": "129",
+          "name": "Codigo_Color",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1747341982099
+        },
+        {
+          "id": "130",
+          "name": "Stock",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679403476,
+          "characterMaximumLength": "255"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "131",
+          "name": "Indice",
+          "unique": false,
+          "fieldIds": [
+            "126",
+            "127"
+          ],
+          "createdAt": 1746674212657
+        }
+      ],
+      "color": "#c05dcf",
+      "isView": false,
+      "createdAt": 1746674125980,
+      "order": 14,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "132",
+      "name": "Categoria_Productos",
+      "x": 631.7969009402841,
+      "y": 584.7446013027258,
+      "fields": [
+        {
+          "id": "133",
+          "name": "Codigo_Categoria",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746680726816
+        },
+        {
+          "id": "134",
+          "name": "Nombre",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746680750277,
+          "characterMaximumLength": "40"
+        },
+        {
+          "id": "135",
+          "name": "Estado",
+          "type": {
+            "id": "boolean",
+            "name": "boolean"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1746680774217
+        }
+      ],
+      "indexes": [
+        {
+          "id": "136",
+          "name": "Indice",
+          "unique": false,
+          "fieldIds": [
+            "133",
+            "134"
+          ],
+          "createdAt": 1746680787977
+        }
+      ],
+      "color": "#8a61f5",
+      "isView": false,
+      "createdAt": 1746680726816,
+      "order": 8,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "137",
+      "name": "Usuarios",
+      "x": 344.40980356993987,
+      "y": -327.2885979514152,
+      "fields": [
+        {
+          "id": "138",
+          "name": "Id_Usuario",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746674125980
+        },
+        {
+          "id": "139",
+          "name": "Correo",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746674177604,
+          "characterMaximumLength": "40"
+        },
+        {
+          "id": "140",
+          "name": "Clave",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746674804127,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "141",
+          "name": "Estado",
+          "type": {
+            "id": "boolean",
+            "name": "boolean"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746674968412
+        },
+        {
+          "id": "142",
+          "name": "Id_Rol",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746674990124
+        }
+      ],
+      "indexes": [
+        {
+          "id": "143",
+          "name": "Indice",
+          "unique": false,
+          "fieldIds": [
+            "138",
+            "139"
+          ],
+          "createdAt": 1746674212657
+        }
+      ],
+      "color": "#8eb7ff",
+      "isView": false,
+      "createdAt": 1746674125980,
+      "order": 3,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "144",
+      "name": "Roles",
+      "x": 626.1660393674781,
+      "y": -334.80112186532796,
+      "fields": [
+        {
+          "id": "145",
+          "name": "Id_Rol",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746674125980
+        },
+        {
+          "id": "146",
+          "name": "Nombre",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746674177604,
+          "characterMaximumLength": "40"
+        },
+        {
+          "id": "147",
+          "name": "Descripcion",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1746674804127,
+          "characterMaximumLength": "100"
+        },
+        {
+          "id": "148",
+          "name": "Estado",
+          "type": {
+            "id": "boolean",
+            "name": "boolean"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746674968412
+        },
+        {
+          "id": "149",
+          "name": "CreateAt",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1746674990124
+        },
+        {
+          "id": "150",
+          "name": "UpdaterAt",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1746675167079
+        }
+      ],
+      "indexes": [
+        {
+          "id": "151",
+          "name": "Indice",
+          "unique": false,
+          "fieldIds": [
+            "145",
+            "146"
+          ],
+          "createdAt": 1746674212657
+        }
+      ],
+      "color": "#ff9f74",
+      "isView": false,
+      "createdAt": 1746674125980,
+      "order": 1,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "152",
+      "name": "Abonos",
+      "x": 1170.7571798092436,
+      "y": 492.8219726229037,
+      "fields": [
+        {
+          "id": "153",
+          "name": "Codigo_Abono",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": true,
+          "unique": true,
+          "nullable": false,
+          "createdAt": 1746674125980
+        },
+        {
+          "id": "154",
+          "name": "Codigo_Cartera",
+          "type": {
+            "id": "bigint",
+            "name": "bigint"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679402506,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "155",
+          "name": "Fecha_Abono",
+          "type": {
+            "id": "timestamp",
+            "name": "timestamp"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746679250399
+        },
+        {
+          "id": "156",
+          "name": "Monto",
+          "type": {
+            "id": "decimal",
+            "name": "decimal"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746680549867
+        },
+        {
+          "id": "157",
+          "name": "Comprobante_Pago",
+          "type": {
+            "id": "varchar",
+            "name": "varchar"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": true,
+          "createdAt": 1746688323130,
+          "characterMaximumLength": "255"
+        },
+        {
+          "id": "158",
+          "name": "Estado",
+          "type": {
+            "id": "enum",
+            "name": "enum"
+          },
+          "primaryKey": false,
+          "unique": false,
+          "nullable": false,
+          "createdAt": 1746680561582,
+          "characterMaximumLength": "255"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "159",
+          "name": "Indice",
+          "unique": false,
+          "fieldIds": [
+            "153",
+            "155",
+            "156",
+            "157"
+          ],
+          "createdAt": 1746674212657
+        }
+      ],
+      "color": "#42e0c0",
+      "isView": false,
+      "createdAt": 1746674125980,
+      "order": 21,
+      "diagramId": "lsfa0wpsam81"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "160",
+      "name": "Abonos_Codigo_Cartera_fk",
+      "sourceTableId": "152",
+      "targetTableId": "107",
+      "sourceFieldId": "154",
+      "targetFieldId": "108",
+      "sourceCardinality": "many",
+      "targetCardinality": "one",
+      "createdAt": 1746688487916,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "161",
+      "name": "Carteras_Codigo_Venta_fk",
+      "sourceTableId": "107",
+      "targetTableId": "99",
+      "sourceFieldId": "109",
+      "targetFieldId": "100",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1746688161862,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "162",
+      "name": "Clientes_Id_Cliente_fk",
+      "sourceTableId": "33",
+      "targetTableId": "99",
+      "sourceFieldId": "34",
+      "targetFieldId": "101",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1746685545209,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "163",
+      "name": "Colores_Codigo_Color_fk",
+      "sourceTableId": "14",
+      "targetTableId": "125",
+      "sourceFieldId": "15",
+      "targetFieldId": "129",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1747342000931,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "164",
+      "name": "Compras_Codigo_Compra_fk",
+      "sourceTableId": "6",
+      "targetTableId": "45",
+      "sourceFieldId": "7",
+      "targetFieldId": "47",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1747343911691,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "165",
+      "name": "Devoluciones_Codigo_Devolucion_fk",
+      "sourceTableId": "118",
+      "targetTableId": "63",
+      "sourceFieldId": "119",
+      "targetFieldId": "65",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1746686411445,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "166",
+      "name": "Devoluciones_Productos_Codigo_Ventas_Productos_fk",
+      "sourceTableId": "63",
+      "targetTableId": "22",
+      "sourceFieldId": "66",
+      "targetFieldId": "23",
+      "sourceCardinality": "one",
+      "targetCardinality": "one",
+      "createdAt": 1747342417412,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "167",
+      "name": "Metodos_Pago_Codigo_Pago_fk",
+      "sourceTableId": "70",
+      "targetTableId": "90",
+      "sourceFieldId": "71",
+      "targetFieldId": "93",
+      "sourceCardinality": "one",
+      "targetCardinality": "one",
+      "createdAt": 1747286146848,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "168",
+      "name": "Permisos_Id_Permiso_fk",
+      "sourceTableId": "114",
+      "targetTableId": "95",
+      "sourceFieldId": "115",
+      "targetFieldId": "98",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1746675386789,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "169",
+      "name": "Productos_Codigo_Categoria_fk",
+      "sourceTableId": "52",
+      "targetTableId": "132",
+      "sourceFieldId": "61",
+      "targetFieldId": "133",
+      "sourceCardinality": "many",
+      "targetCardinality": "one",
+      "createdAt": 1746683109490,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "170",
+      "name": "Productos_Codigo_Marca_fk",
+      "sourceTableId": "52",
+      "targetTableId": "18",
+      "sourceFieldId": "60",
+      "targetFieldId": "19",
+      "sourceCardinality": "many",
+      "targetCardinality": "one",
+      "createdAt": 1746683113917,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "171",
+      "name": "Productos_Codigo_Producto_fk",
+      "sourceTableId": "52",
+      "targetTableId": "1",
+      "sourceFieldId": "53",
+      "targetFieldId": "4",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1746734545045,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "172",
+      "name": "Productos_Codigo_Producto_fk",
+      "sourceTableId": "52",
+      "targetTableId": "125",
+      "sourceFieldId": "53",
+      "targetFieldId": "127",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1747257971172,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "173",
+      "name": "Productos_Tallas_Colores_Codigo_PTC_fk",
+      "sourceTableId": "125",
+      "targetTableId": "22",
+      "sourceFieldId": "126",
+      "targetFieldId": "24",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1747429445197,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "174",
+      "name": "Productos_Tallas_Colores_Codigo_PTC_fk",
+      "sourceTableId": "125",
+      "targetTableId": "45",
+      "sourceFieldId": "126",
+      "targetFieldId": "48",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1747429434705,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "175",
+      "name": "Proveedores_Id_Proveedor_fk",
+      "sourceTableId": "76",
+      "targetTableId": "6",
+      "sourceFieldId": "77",
+      "targetFieldId": "10",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1746680580438,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "176",
+      "name": "Roles_Id_Rol_fk",
+      "sourceTableId": "144",
+      "targetTableId": "137",
+      "sourceFieldId": "145",
+      "targetFieldId": "142",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1746676016512,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "177",
+      "name": "Roles_Id_Rol_fk",
+      "sourceTableId": "144",
+      "targetTableId": "95",
+      "sourceFieldId": "145",
+      "targetFieldId": "97",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1746675393843,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "178",
+      "name": "Tallas_Codigo_Talla_fk",
+      "sourceTableId": "29",
+      "targetTableId": "125",
+      "sourceFieldId": "30",
+      "targetFieldId": "128",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1747257965724,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "179",
+      "name": "Ventas_Codigo_Venta_fk",
+      "sourceTableId": "99",
+      "targetTableId": "70",
+      "sourceFieldId": "100",
+      "targetFieldId": "74",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1746689118085,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "180",
+      "name": "Ventas_Codigo_Venta_fk",
+      "sourceTableId": "99",
+      "targetTableId": "118",
+      "sourceFieldId": "100",
+      "targetFieldId": "120",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1746685717780,
+      "diagramId": "lsfa0wpsam81"
+    },
+    {
+      "id": "181",
+      "name": "Ventas_Codigo_Venta_fk",
+      "sourceTableId": "99",
+      "targetTableId": "22",
+      "sourceFieldId": "100",
+      "targetFieldId": "25",
+      "sourceCardinality": "one",
+      "targetCardinality": "many",
+      "createdAt": 1746685477185,
+      "diagramId": "lsfa0wpsam81"
+    }
+  ],
+  "dependencies": [],
+  "areas": []
+}

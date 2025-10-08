@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+motor
+pymongo
+beanie
+python-jose[cryptography]
+passlib[bcrypt]
+pytest
+httpx
+loguru
+pydantic-settings
+pydantic[email]
+fastapi-mail
+cloudinary
+python-multipart
+resend

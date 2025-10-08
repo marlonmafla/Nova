@@ -1,0 +1,83 @@
+<svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="shirtGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E3F2FD;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#BBDEFB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#90CAF9;stop-opacity:1" />
+    </linearGradient>
+    <pattern id="stripePattern" patternUnits="userSpaceOnUse" width="8" height="8">
+      <rect width="8" height="8" fill="#E3F2FD"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#1976D2" stroke-width="0.5" opacity="0.3"/>
+    </pattern>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="300" height="300" fill="#F8F9FA"/>
+  
+  <!-- Main shirt body -->
+  <rect x="80" y="100" width="140" height="130" rx="5" fill="url(#shirtGradient)" stroke="#1976D2" stroke-width="2"/>
+  
+  <!-- Collar -->
+  <path d="M130 100 Q150 85 170 100 L165 105 Q150 95 135 105 Z" 
+        fill="url(#shirtGradient)" stroke="#1976D2" stroke-width="2"/>
+  
+  <!-- Collar points -->
+  <path d="M135 105 L140 110 L130 115 Z" fill="url(#shirtGradient)" stroke="#1976D2" stroke-width="1"/>
+  <path d="M165 105 L160 110 L170 115 Z" fill="url(#shirtGradient)" stroke="#1976D2" stroke-width="1"/>
+  
+  <!-- Left sleeve -->
+  <rect x="40" y="120" width="45" height="80" rx="20" fill="url(#shirtGradient)" stroke="#1976D2" stroke-width="2"/>
+  
+  <!-- Right sleeve -->
+  <rect x="215" y="120" width="45" height="80" rx="20" fill="url(#shirtGradient)" stroke="#1976D2" stroke-width="2"/>
+  
+  <!-- Button placket -->
+  <rect x="145" y="100" width="10" height="130" fill="#FFFFFF" stroke="#1976D2" stroke-width="1"/>
+  
+  <!-- Buttons -->
+  <circle cx="150" cy="110" r="3" fill="#FFFFFF" stroke="#1976D2" stroke-width="1"/>
+  <circle cx="150" cy="130" r="3" fill="#FFFFFF" stroke="#1976D2" stroke-width="1"/>
+  <circle cx="150" cy="150" r="3" fill="#FFFFFF" stroke="#1976D2" stroke-width="1"/>
+  <circle cx="150" cy="170" r="3" fill="#FFFFFF" stroke="#1976D2" stroke-width="1"/>
+  <circle cx="150" cy="190" r="3" fill="#FFFFFF" stroke="#1976D2" stroke-width="1"/>
+  <circle cx="150" cy="210" r="3" fill="#FFFFFF" stroke="#1976D2" stroke-width="1"/>
+  
+  <!-- Button holes -->
+  <line x1="147" y1="110" x2="153" y2="110" stroke="#1976D2" stroke-width="1"/>
+  <line x1="147" y1="130" x2="153" y2="130" stroke="#1976D2" stroke-width="1"/>
+  <line x1="147" y1="150" x2="153" y2="150" stroke="#1976D2" stroke-width="1"/>
+  <line x1="147" y1="170" x2="153" y2="170" stroke="#1976D2" stroke-width="1"/>
+  <line x1="147" y1="190" x2="153" y2="190" stroke="#1976D2" stroke-width="1"/>
+  <line x1="147" y1="210" x2="153" y2="210" stroke="#1976D2" stroke-width="1"/>
+  
+  <!-- Chest pocket -->
+  <rect x="100" y="130" width="25" height="20" rx="2" fill="#FFFFFF" stroke="#1976D2" stroke-width="1"/>
+  <line x1="105" y1="135" x2="120" y2="135" stroke="#1976D2" stroke-width="0.5"/>
+  
+  <!-- Cuffs -->
+  <rect x="40" y="190" width="45" height="10" fill="#FFFFFF" stroke="#1976D2" stroke-width="1"/>
+  <rect x="215" y="190" width="45" height="10" fill="#FFFFFF" stroke="#1976D2" stroke-width="1"/>
+  
+  <!-- Cuff buttons -->
+  <circle cx="55" cy="195" r="2" fill="#FFFFFF" stroke="#1976D2" stroke-width="1"/>
+  <circle cx="245" cy="195" r="2" fill="#FFFFFF" stroke="#1976D2" stroke-width="1"/>
+  
+  <!-- Stripe pattern overlay -->
+  <rect x="80" y="100" width="140" height="130" fill="url(#stripePattern)" opacity="0.4"/>
+  <rect x="40" y="120" width="45" height="80" fill="url(#stripePattern)" opacity="0.4"/>
+  <rect x="215" y="120" width="45" height="80" fill="url(#stripePattern)" opacity="0.4"/>
+  
+  <!-- Shoulder seams -->
+  <line x1="80" y1="120" x2="85" y2="120" stroke="#1976D2" stroke-width="1"/>
+  <line x1="215" y1="120" x2="220" y2="120" stroke="#1976D2" stroke-width="1"/>
+  
+  <!-- Side seams -->
+  <line x1="80" y1="125" x2="80" y2="225" stroke="#1976D2" stroke-width="1" opacity="0.5"/>
+  <line x1="220" y1="125" x2="220" y2="225" stroke="#1976D2" stroke-width="1" opacity="0.5"/>
+  
+  <!-- Hem -->
+  <line x1="80" y1="225" x2="220" y2="225" stroke="#1976D2" stroke-width="2"/>
+  
+  <!-- Brand text -->
+  <text x="150" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#666666">CAMISA FORMAL</text>
+</svg>

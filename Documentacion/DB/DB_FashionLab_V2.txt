@@ -1,0 +1,322 @@
+BEGIN;
+
+CREATE TABLE alembic_version (
+    version_num VARCHAR(32) NOT NULL, 
+    CONSTRAINT alembic_version_pkc PRIMARY KEY (version_num)
+);
+
+-- Running upgrade  -> a493438ef293
+
+CREATE TABLE categoria_productos (
+    codigo_categoria BIGSERIAL NOT NULL, 
+    nombre VARCHAR(40) NOT NULL, 
+    estado BOOLEAN DEFAULT true NOT NULL, 
+    PRIMARY KEY (codigo_categoria), 
+    UNIQUE (nombre)
+);
+
+CREATE TYPE enum_tipo_documento AS ENUM ('NIT', 'CC', 'CE', 'RC', 'PAS', 'PRC');
+
+CREATE TABLE clientes (
+    id_cliente BIGSERIAL NOT NULL, 
+    tipo_documento enum_tipo_documento NOT NULL, 
+    documento VARCHAR(20) NOT NULL, 
+    nombre VARCHAR(40) NOT NULL, 
+    apellido VARCHAR(40) NOT NULL, 
+    telefono VARCHAR(20) NOT NULL, 
+    correo VARCHAR(40) NOT NULL, 
+    estado BOOLEAN DEFAULT true NOT NULL, 
+    avatar VARCHAR(255), 
+    saldo NUMERIC(10, 2) DEFAULT 0, 
+    PRIMARY KEY (id_cliente), 
+    UNIQUE (correo), 
+    UNIQUE (documento)
+);
+
+CREATE TABLE colores (
+    codigo_color BIGSERIAL NOT NULL, 
+    nombre VARCHAR(40) NOT NULL, 
+    PRIMARY KEY (codigo_color), 
+    UNIQUE (nombre)
+);
+
+CREATE TABLE marcas (
+    codigo_marca BIGSERIAL NOT NULL, 
+    nombre VARCHAR(40) NOT NULL, 
+    PRIMARY KEY (codigo_marca), 
+    UNIQUE (nombre)
+);
+
+CREATE TABLE permisos (
+    id_permiso BIGSERIAL NOT NULL, 
+    nombre VARCHAR(40) NOT NULL, 
+    PRIMARY KEY (id_permiso), 
+    UNIQUE (nombre)
+);
+
+CREATE TABLE proveedores (
+    id_proveedor BIGSERIAL NOT NULL, 
+    razon_social VARCHAR(40) NOT NULL, 
+    tipo_documento enum_tipo_documento NOT NULL, 
+    documento VARCHAR(20) NOT NULL, 
+    contacto VARCHAR(40), 
+    correo VARCHAR(40) NOT NULL, 
+    telefono VARCHAR(20) NOT NULL, 
+    pais VARCHAR(100) NOT NULL, 
+    departamento VARCHAR(100) NOT NULL, 
+    ciudad VARCHAR(100) NOT NULL, 
+    direccion VARCHAR(100) NOT NULL, 
+    estado BOOLEAN DEFAULT true NOT NULL, 
+    PRIMARY KEY (id_proveedor), 
+    UNIQUE (correo), 
+    UNIQUE (documento), 
+    UNIQUE (razon_social)
+);
+
+CREATE TABLE roles (
+    id_rol BIGSERIAL NOT NULL, 
+    nombre VARCHAR(40) NOT NULL, 
+    estado BOOLEAN DEFAULT true NOT NULL, 
+    descripcion VARCHAR(100), 
+    createat TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP, 
+    updateat TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP, 
+    PRIMARY KEY (id_rol), 
+    UNIQUE (nombre)
+);
+
+CREATE TABLE tallas (
+    codigo_talla BIGSERIAL NOT NULL, 
+    medida VARCHAR(40) NOT NULL, 
+    PRIMARY KEY (codigo_talla), 
+    UNIQUE (medida)
+);
+
+CREATE TYPE enum_estado_compras AS ENUM ('Realizada', 'Anulada');
+
+CREATE TABLE compras (
+    codigo_compra BIGSERIAL NOT NULL, 
+    fecha_compra TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL, 
+    fecha_registro TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL, 
+    id_proveedor BIGINT NOT NULL, 
+    estado enum_estado_compras DEFAULT 'Realizada'::enum_estado_compras NOT NULL, 
+    total NUMERIC(10, 2), 
+    PRIMARY KEY (codigo_compra), 
+    FOREIGN KEY(id_proveedor) REFERENCES proveedores (id_proveedor)
+);
+
+CREATE TABLE productos (
+    codigo_producto BIGSERIAL NOT NULL, 
+    nombre VARCHAR(40) NOT NULL, 
+    precio_unitario NUMERIC(10, 2) NOT NULL, 
+    stock INTEGER NOT NULL, 
+    margen_detail INTEGER DEFAULT 20 NOT NULL, 
+    margen_mayorista INTEGER DEFAULT 14 NOT NULL, 
+    estado BOOLEAN DEFAULT true NOT NULL, 
+    codigo_categoria BIGINT NOT NULL, 
+    codigo_marca BIGINT NOT NULL, 
+    PRIMARY KEY (codigo_producto), 
+    FOREIGN KEY(codigo_categoria) REFERENCES categoria_productos (codigo_categoria), 
+    FOREIGN KEY(codigo_marca) REFERENCES marcas (codigo_marca)
+);
+
+CREATE TABLE roles_permisos (
+    id_rol_permisos BIGSERIAL NOT NULL, 
+    id_rol BIGINT NOT NULL, 
+    id_permiso BIGINT NOT NULL, 
+    PRIMARY KEY (id_rol_permisos), 
+    FOREIGN KEY(id_permiso) REFERENCES permisos (id_permiso), 
+    FOREIGN KEY(id_rol) REFERENCES roles (id_rol)
+);
+
+CREATE TABLE usuarios (
+    id_usuario BIGSERIAL NOT NULL, 
+    correo VARCHAR(40) NOT NULL, 
+    clave VARCHAR(255) NOT NULL, 
+    estado BOOLEAN DEFAULT true NOT NULL, 
+    id_rol BIGINT NOT NULL, 
+    PRIMARY KEY (id_usuario), 
+    FOREIGN KEY(id_rol) REFERENCES roles (id_rol), 
+    UNIQUE (correo)
+);
+
+CREATE TYPE enum_tipo_venta AS ENUM ('Directa', 'Pedido', 'A_Credito');
+
+CREATE TYPE enum_estado_ventas AS ENUM ('Realizada', 'Anulada', 'Pendiente', 'En_Preparacion', 'Por_Recoger', 'A_Credito');
+
+CREATE TABLE ventas (
+    codigo_venta BIGSERIAL NOT NULL, 
+    id_cliente BIGINT NOT NULL, 
+    fecha_venta TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL, 
+    tipo_venta enum_tipo_venta NOT NULL, 
+    estado enum_estado_ventas NOT NULL, 
+    total NUMERIC(10, 2), 
+    PRIMARY KEY (codigo_venta), 
+    FOREIGN KEY(id_cliente) REFERENCES clientes (id_cliente)
+);
+
+CREATE TABLE avatar_productos (
+    codigo_avatar BIGSERIAL NOT NULL, 
+    url VARCHAR(255) NOT NULL, 
+    codigo_producto BIGINT NOT NULL, 
+    PRIMARY KEY (codigo_avatar), 
+    FOREIGN KEY(codigo_producto) REFERENCES productos (codigo_producto)
+);
+
+CREATE TYPE enum_estado_carteras AS ENUM ('Por_Pagar', 'Pagado', 'Anulado');
+
+CREATE TABLE carteras (
+    codigo_cartera BIGSERIAL NOT NULL, 
+    codigo_venta BIGINT NOT NULL, 
+    fecha_emision TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL, 
+    saldo_pagar NUMERIC(10, 2) NOT NULL, 
+    estado enum_estado_carteras DEFAULT 'Por_Pagar'::enum_estado_carteras NOT NULL, 
+    PRIMARY KEY (codigo_cartera), 
+    FOREIGN KEY(codigo_venta) REFERENCES ventas (codigo_venta)
+);
+
+CREATE TYPE enum_estado_devoluciones AS ENUM ('Realizada', 'Anulada');
+
+CREATE TABLE devoluciones (
+    codigo_devolucion BIGSERIAL NOT NULL, 
+    codigo_venta BIGINT NOT NULL, 
+    fecha_devolucion TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL, 
+    estado enum_estado_devoluciones DEFAULT 'Realizada'::enum_estado_devoluciones NOT NULL, 
+    total NUMERIC(10, 2), 
+    PRIMARY KEY (codigo_devolucion), 
+    FOREIGN KEY(codigo_venta) REFERENCES ventas (codigo_venta)
+);
+
+CREATE TYPE enum_tipo_pago AS ENUM ('Efectivo', 'Transferencia', 'Nota_Credito');
+
+CREATE TABLE metodos_pago (
+    codigo_pago BIGSERIAL NOT NULL, 
+    codigo_venta BIGINT NOT NULL, 
+    tipo_pago enum_tipo_pago NOT NULL, 
+    total NUMERIC(10, 2) NOT NULL, 
+    PRIMARY KEY (codigo_pago), 
+    FOREIGN KEY(codigo_venta) REFERENCES ventas (codigo_venta)
+);
+
+CREATE TABLE productos_tallas_colores (
+    codigo_ptc BIGSERIAL NOT NULL, 
+    codigo_producto BIGINT NOT NULL, 
+    codigo_talla BIGINT NOT NULL, 
+    codigo_color BIGINT NOT NULL, 
+    stock INTEGER NOT NULL, 
+    PRIMARY KEY (codigo_ptc), 
+    FOREIGN KEY(codigo_color) REFERENCES colores (codigo_color), 
+    FOREIGN KEY(codigo_producto) REFERENCES productos (codigo_producto), 
+    FOREIGN KEY(codigo_talla) REFERENCES tallas (codigo_talla)
+);
+
+CREATE TYPE enum_estado_abonos AS ENUM ('Pendiente', 'Aprobado', 'Rechazado', 'Anulado');
+
+CREATE TABLE abonos (
+    codigo_abono BIGSERIAL NOT NULL, 
+    codigo_cartera BIGINT NOT NULL, 
+    fecha_abono TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL, 
+    monto NUMERIC(10, 2) NOT NULL, 
+    estado enum_estado_abonos NOT NULL, 
+    comprobante_pago VARCHAR(255), 
+    PRIMARY KEY (codigo_abono), 
+    FOREIGN KEY(codigo_cartera) REFERENCES carteras (codigo_cartera)
+);
+
+CREATE TABLE compra_productos (
+    codigo_compra_productos BIGSERIAL NOT NULL, 
+    codigo_compra BIGINT NOT NULL, 
+    codigo_ptc BIGINT NOT NULL, 
+    precio_unitario NUMERIC(10, 2), 
+    cantidad INTEGER, 
+    subtotal NUMERIC(10, 2), 
+    PRIMARY KEY (codigo_compra_productos), 
+    FOREIGN KEY(codigo_compra) REFERENCES compras (codigo_compra), 
+    FOREIGN KEY(codigo_ptc) REFERENCES productos_tallas_colores (codigo_ptc)
+);
+
+CREATE TABLE transferencias (
+    codigo_tranferencia BIGSERIAL NOT NULL, 
+    url VARCHAR(255) NOT NULL, 
+    codigo_pago BIGINT NOT NULL, 
+    PRIMARY KEY (codigo_tranferencia), 
+    FOREIGN KEY(codigo_pago) REFERENCES metodos_pago (codigo_pago)
+);
+
+CREATE TABLE venta_productos (
+    codigo_venta_productos BIGSERIAL NOT NULL, 
+    codigo_venta BIGINT NOT NULL, 
+    codigo_ptc BIGINT NOT NULL, 
+    cantidad INTEGER NOT NULL, 
+    subtotal NUMERIC(10, 2), 
+    PRIMARY KEY (codigo_venta_productos), 
+    FOREIGN KEY(codigo_ptc) REFERENCES productos_tallas_colores (codigo_ptc), 
+    FOREIGN KEY(codigo_venta) REFERENCES ventas (codigo_venta)
+);
+
+CREATE TABLE devolucion_productos (
+    codigo_devolucion_productos BIGSERIAL NOT NULL, 
+    codigo_devolucion BIGINT NOT NULL, 
+    codigo_venta_productos BIGINT NOT NULL, 
+    cantidad INTEGER NOT NULL, 
+    subtotal NUMERIC(10, 2), 
+    PRIMARY KEY (codigo_devolucion_productos), 
+    FOREIGN KEY(codigo_devolucion) REFERENCES devoluciones (codigo_devolucion), 
+    FOREIGN KEY(codigo_venta_productos) REFERENCES venta_productos (codigo_venta_productos)
+);
+
+INSERT INTO alembic_version (version_num) VALUES ('a493438ef293') RETURNING alembic_version.version_num;
+
+-- Running upgrade a493438ef293 -> 38174eee7383
+
+ALTER TABLE abonos DROP COLUMN comprobante_pago;
+
+UPDATE alembic_version SET version_num='38174eee7383' WHERE alembic_version.version_num = 'a493438ef293';
+
+-- Running upgrade 38174eee7383 -> b2d6a82cdfca
+
+ALTER TABLE clientes ADD COLUMN cupo NUMERIC(10, 2) DEFAULT 0;
+
+ALTER TABLE compra_productos ALTER COLUMN cantidad SET NOT NULL;
+
+UPDATE alembic_version SET version_num='b2d6a82cdfca' WHERE alembic_version.version_num = '38174eee7383';
+
+-- Running upgrade b2d6a82cdfca -> 9bf7d81edc64
+
+ALTER TABLE colores ADD COLUMN codigo_hexadecimal VARCHAR(40) NOT NULL;
+
+ALTER TABLE colores ADD UNIQUE (codigo_hexadecimal);
+
+UPDATE alembic_version SET version_num='9bf7d81edc64' WHERE alembic_version.version_num = 'b2d6a82cdfca';
+
+-- Running upgrade 9bf7d81edc64 -> 6b49158f96f6
+
+ALTER TABLE proveedores ADD COLUMN tipo_persona VARCHAR(40) NOT NULL;
+
+UPDATE alembic_version SET version_num='6b49158f96f6' WHERE alembic_version.version_num = '9bf7d81edc64';
+
+-- Running upgrade 6b49158f96f6 -> fccb9e357f45
+
+DROP TABLE carteras CASCADE;
+
+ALTER TABLE abonos ADD COLUMN codigo_venta BIGINT NOT NULL;
+
+ALTER TABLE abonos ADD FOREIGN KEY(codigo_venta) REFERENCES ventas (codigo_venta);
+
+ALTER TABLE abonos DROP COLUMN codigo_cartera;
+
+ALTER TABLE compra_productos DROP COLUMN precio_unitario;
+
+UPDATE alembic_version SET version_num='fccb9e357f45' WHERE alembic_version.version_num = '6b49158f96f6';
+
+-- Running upgrade fccb9e357f45 -> 08ad2a399feb
+
+ALTER TABLE compra_productos ADD COLUMN precio_unitario NUMERIC(10, 2) NOT NULL;
+
+ALTER TABLE devolucion_productos ADD COLUMN precio_unitario NUMERIC(10, 2) NOT NULL;
+
+ALTER TABLE venta_productos ADD COLUMN precio_unitario NUMERIC(10, 2) NOT NULL;
+
+UPDATE alembic_version SET version_num='08ad2a399feb' WHERE alembic_version.version_num = 'fccb9e357f45';
+
+COMMIT;
+

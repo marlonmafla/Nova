@@ -1,0 +1,19 @@
+{
+  "nombre": "Camiseta Fashion Lab Premium",
+  "descripcion": "Camiseta de algodón 100% con diseño moderno y corte cómodo. Perfecta para uso casual y deportivo.",
+  "referencia": "FL-CAM-PREM-001",
+  "precio_unitario": 45000,
+  "margen_detail": 25,
+  "margen_mayorista": 15,
+  "stock_minimo": 10,
+  "stock_actual": 50,
+  "codigo_categoria": "66f8e5c8b8f4a2d3e1234567",
+  "codigo_marca": "66f8e5c8b8f4a2d3e1234568",
+  "tallas_disponibles": [],
+  "colores_disponibles": [],
+  "imagenes": [
+    "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500",
+    "https://images.unsplash.com/photo-1503602642458-232111445657?w=500"
+  ],
+  "imagen_principal": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"
+}
